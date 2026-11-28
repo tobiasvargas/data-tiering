@@ -1,0 +1,27 @@
+quarkus:
+  datasource:
+    cold:
+      db-kind: postgresql
+      username: postgres
+      password: postgres
+      jdbc:
+        url: jdbc:postgresql://localhost:5432/cold
+        transactions: xa
+    hot:
+      db-kind: postgresql
+      username: postgres
+      password: postgres
+      jdbc:
+        url: jdbc:postgresql://localhost:5432/hot
+        transactions: xa
+  hibernate-orm:
+    cold:
+      datasource: cold
+      packages: br.dev.tobias.domain.entity.cold
+      schema-management:
+        strategy: update
+    hot:
+      datasource: hot
+      packages: br.dev.tobias.domain.entity.hot
+      schema-management:
+        strategy: update
